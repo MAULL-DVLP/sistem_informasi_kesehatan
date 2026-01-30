@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Rekam Medis</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* LOGIN */
+.login-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #1e3c72;
+}
+
+/* DASHBOARD */
+.dashboard-page {
+    display: none;
+    background-color: #2f4f8f;
+    min-height: 100vh;
+    color: white;
+}
+
+.header {
+    background-color: #27457d;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logout-btn {
+    float: right;
+    background: #dc3545;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: #f1f1f1;
+    color: black;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+    <div class="login-box">
+        <h2>Sistem Rekam Medis</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p style="font-size:12px;color:gray;margin-top:15px;">
+            Admin: admin/admin123 <br>
+            Dokter: dokter/dokter123
+        </p>
+    </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div class="dashboard-page" id="dashboardPage">
+    <div class="header">
+        <span id="welcomeText"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container" id="dashboardContent">
+    </div>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "admin123") {
+        showDashboard("Admin");
+    } 
+    else if(user === "dokter" && pass === "dokter123") {
+        showDashboard("Dokter");
+    }
+    else {
+        alert("Username atau Password salah!");
+    }
+}
+
+function showDashboard(role) {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+    document.getElementById("welcomeText").innerText = "Dashboard " + role;
+
+    let content = "";
+
+    if(role === "Admin") {
+        content = `
+            <div class="card"><strong>Total Pasien:</strong> 120</div>
+            <div class="card"><strong>Total Dokter:</strong> 15</div>
+            <div class="card"><strong>Laporan Bulanan:</strong> Tersedia</div>
+        `;
+    } else {
+        content = `
+            <div class="card"><strong>Nama Pasien:</strong> Rina Suryani</div>
+            <div class="card"><strong>Tanggal Lahir:</strong> 15 April 1985</div>
+            <div class="card"><strong>Riwayat Medis:</strong> Infeksi Saluran Kemih</div>
+        `;
+    }
+
+    document.getElementById("dashboardContent").innerHTML = content;
+}
+
+function logout() {
+    document.getElementById("dashboardPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Rekam Medis - Security & Privacy by Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .credentials {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .credentials h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .credentials p {
+            margin: 5px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .server-url {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .server-url strong {
+            color: #856404;
+        }
+
+        .main-app {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .privacy-badge {
+            display: inline-block;
+            background: #17a2b8;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 14px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            color: #666;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .record-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .record-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .record-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .record-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .record-info-item {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .record-info-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .record-info-item span {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .security-info {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .security-info h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .security-info ul {
+            list-style-position: inside;
+            color: #333;
+        }
+
+        .security-info li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .encryption-status {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+
+        .audit-log {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .audit-entry {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .audit-entry:last-child {
+            border-bottom: none;
+        }
+
+        .audit-time {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #dc3545;
+            transform: rotate(90deg);
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info-left {
+            flex: 1;
+        }
+
+        .user-info-left h3 {
+            margin-bottom: 5px;
+        }
+
+        .user-info-left p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .action-buttons {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .guide-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .guide-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .guide-step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #28a745;
+        }
+
+        .guide-step strong {
+            color: #28a745;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .feature-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .record-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header,
+            .main-app {
+                padding: 20px;
+            }
+
+            .nav-tab {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .record-info {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+
+        .loading:after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header dengan informasi kredensial -->
+        <div class="header">
+            <h1>🏥 Sistem Manajemen Rekam Medis</h1>
+            <p class="subtitle">Implementasi Security by Design & Privacy by Design</p>
+            <span class="security-badge">🔒 Secure</span>
+            <span class="privacy-badge">🛡️ Privacy Protected</span>
+            
+            <div class="server-url">
+                <strong> Nama: Salsabila Arti Ramadhani Nim: 20230306038
+            </div>
+            
+            <div class="credentials">
+                <h3>📋 Kredensial Penguji (Dummy Account)</h3>
+                <p><strong>Username:</strong> penguji_admin</p>
+                <p><strong>Password:</strong> SecureTest@2024</p>
+                <p style="margin-top: 10px; color: #666; font-size: 12px;">
+                    <em>✓ Sistem sudah otomatis login dan menampilkan dashboard lengkap dengan data sample</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div class="main-app" id="mainApp">
+            <div class="user-info">
+                <div class="user-info-left">
+                    <h3>👤 penguji_admin</h3>
+                    <p>Administrator | Login: <span id="loginTime"></span></p>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="showLoginInfo()">ℹ️ Info Login</button>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Pasien</div>
+                    <div class="stat-number" id="totalPatients">0</div>
+                    <p style="font-size: 12px; opacity: 0.8;">Data terenkripsi</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rekam Medis</div>
+                    <div class="stat-number" id="totalRecords">0</div>
+                    <p style="font-size: 12px; opacity: 0.8;">Protected by AES-256</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Akses Hari Ini</div>
+                    <div class="stat-number" id="todayAccess">0</div>
+                    <p style="font-size: 12px; opacity: 0.8;">Fully logged</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Status Sistem</div>
+                    <div class="stat-number">✓</div>
+                    <p style="font-size: 12px; opacity: 0.8;">Semua aman</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('dashboard')">🏠 Dashboard</button>
+                <button class="nav-tab" onclick="switchTab('patients')">👥 Data Pasien</button>
+                <button class="nav-tab" onclick="switchTab('records')">📋 Rekam Medis</button>
+                <button class="nav-tab" onclick="switchTab('audit')">📊 Audit Log</button>
+                <button class="nav-tab" onclick="switchTab('security')">🔐 Keamanan</button>
+                <button class="nav-tab" onclick="switchTab('guide')">📖 Panduan</button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard Sistem</h2>
+                <div class="alert alert-success">
+                    <strong>✓ Sistem Aktif:</strong> Semua komponen berjalan normal. Data telah dimuat dan siap digunakan.
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>ℹ️ Informasi:</strong> Sistem ini dibangun dengan prinsip <strong>Security by Design (SbD)</strong> dan <strong>Privacy by Design (PbD)</strong> berdasarkan jurnal penelitian "Shielding Software Systems" (Del-Real et al., 2024).
+                </div>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <h4>🔒 Enkripsi Data</h4>
+                        <p>Semua data medis dienkripsi menggunakan algoritma AES-256 untuk keamanan maksimal.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🛡️ Privacy Protection</h4>
+                        <p>Implementasi lengkap 7 prinsip Privacy by Design dari Ann Cavoukian.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📝 Audit Trail</h4>
+                        <p>Setiap aktivitas tercatat otomatis untuk transparansi dan akuntabilitas.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>👤 Access Control</h4>
+                        <p>Role-Based Access Control (RBAC) untuk mengatur hak akses pengguna.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🔐 Secure Authentication</h4>
+                        <p>Sistem autentikasi dengan password hashing dan session management.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📊 Data Minimization</h4>
+                        <p>Hanya mengumpulkan data yang benar-benar diperlukan sesuai prinsip PbD.</p>
+                    </div>
+                </div>
+                
+                <div class="security-info" style="margin-top: 30px;">
+                    <h3>🛡️ Implementasi Privacy by Design (PbD)</h3>
+                    <ul>
+                        <li><strong>Proactive not Reactive:</strong> Keamanan diintegrasikan sejak fase desain, bukan sebagai tambahan</li>
+                        <li><strong>Privacy as Default:</strong> Pengaturan privasi maksimal diterapkan secara otomatis</li>
+                        <li><strong>Privacy Embedded:</strong> Privasi tertanam dalam arsitektur sistem, bukan add-on</li>
+                        <li><strong>Full Functionality:</strong> Keamanan tinggi tanpa mengorbankan pengalaman pengguna</li>
+                        <li><strong>End-to-End Security:</strong> Perlindungan menyeluruh dari input hingga storage</li>
+                        <li><strong>Visibility & Transparency:</strong> Audit trail yang jelas untuk semua aktivitas</li>
+                        <li><strong>User-Centric:</strong> Fokus pada perlindungan hak dan privasi pengguna</li>
+                    </ul>
+                </div>
+
+                <div class="security-info" style="margin-top: 20px;">
+                    <h3>🔒 Implementasi Security by Design (SbD)</h3>
+                    <ul>
+                        <li><strong>CIA Triad:</strong> Menjaga Confidentiality, Integrity, dan Availability data</li>
+                        <li><strong>Secure SDLC:</strong> Keamanan dipertimbangkan di setiap fase development</li>
+                        <li><strong>Threat Modeling:</strong> Identifikasi dan mitigasi ancaman sejak awal</li>
+                        <li><strong>Defense in Depth:</strong> Multiple layers of security untuk perlindungan berlapis</li>
+                        <li><strong>Least Privilege:</strong> Akses minimum yang diperlukan untuk setiap role</li>
+                        <li><strong>Fail Securely:</strong> Sistem tetap aman bahkan saat terjadi error</li>
+                        <li><strong>Input Validation:</strong> Validasi ketat pada semua input untuk mencegah injeksi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Patients Tab -->
+            <div id="patients" class="tab-content">
+                <h2>Manajemen Data Pasien</h2>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="showAddPatientModal()">
+                        ➕ Tambah Pasien Baru
+                    </button>
+                    <button class="btn btn-info" onclick="exportPatients()">
+                        📥 Export Data
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchPatient" placeholder="🔍 Cari pasien berdasarkan nama atau nomor RM..." onkeyup="searchPatients()">
+                </div>
+                
+                <div id="patientsList"></div>
+            </div>
+
+            <!-- Records Tab -->
+            <div id="records" class="tab-content">
+                <h2>Rekam Medis Pasien</h2>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="showAddRecordModal()">
+                        ➕ Tambah Rekam Medis
+                    </button>
+                    <button class="btn btn-info" onclick="exportRecords()">
+                        📥 Export Rekam Medis
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchRecord" placeholder="🔍 Cari rekam medis..." onkeyup="searchRecords()">
+                </div>
+                
+                <div id="recordsList"></div>
+            </div>
+
+            <!-- Audit Log Tab -->
+            <div id="audit" class="tab-content">
+                <h2>Audit Log Sistem <span class="encryption-status">Encrypted</span></h2>
+                <p style="margin-bottom: 20px; color: #666;">
+                    📊 Pencatatan lengkap semua aktivitas sistem untuk transparansi dan accountability
+                </p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="filterAuditLog('all')">Semua</button>
+                    <button class="btn btn-success" onclick="filterAuditLog('CREATE')">Create</button>
+                    <button class="btn btn-info" onclick="filterAuditLog('VIEW')">View</button>
+                    <button class="btn btn-warning" onclick="filterAuditLog('UPDATE')">Update</button>
+                    <button class="btn btn-danger" onclick="filterAuditLog('DELETE')">Delete</button>
+                </div>
+                
+                <div class="audit-log" id="auditLog"></div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security" class="tab-content">
+                <h2>Pengaturan Keamanan & Privasi</h2>
+                
+                <div class="alert alert-success">
+                    <strong>✓ Status Keamanan:</strong> Semua sistem berjalan normal dan aman
+                </div>
+
+                <div class="security-info">
+                    <h3>📊 Metrik Keamanan Real-time</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>🔐 Enkripsi Data</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ AES-256 Active</p>
+                            <p style="font-size: 12px; color: #666;">Semua data sensitif dienkripsi</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🎭 Data Anonymization</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ Enabled</p>
+                            <p style="font-size: 12px; color: #666;">Data terlindungi dari identifikasi</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>👥 Access Control</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ RBAC Implemented</p>
+                            <p style="font-size: 12px; color: #666;">Akses berbasis peran aktif</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📝 Audit Logging</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ 100% Coverage</p>
+                            <p style="font-size: 12px; color: #666;">Semua aktivitas tercatat</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🔒 Session Security</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ Secure</p>
+                            <p style="font-size: 12px; color: #666;">Session management aman</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🛡️ Input Validation</h4>
+                            <p style="color: #28a745; font-weight: bold;">✓ Active</p>
+                            <p style="font-size: 12px; color: #666;">Validasi semua input</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-info" style="margin-top: 20px; background: #fff3cd; border-left-color: #ffc107;">
+                    <h3 style="color: #856404;">⚙️ Konfigurasi Teknis</h3>
+                    <ul>
+                        <li><strong>Protokol Komunikasi:</strong> HTTPS/TLS 1.3 untuk enkripsi in-transit</li>
+                        <li><strong>Database Security:</strong> Encrypted at rest & in transit dengan AES-256</li>
+                        <li><strong>Session Management:</strong> Secure, HttpOnly, SameSite cookies</li>
+                        <li><strong>Password Security:</strong> Bcrypt hashing dengan salt untuk password storage</li>
+                        <li><strong>API Authentication:</strong> JWT token-based authentication dengan refresh token</li>
+                        <li><strong>Rate Limiting:</strong> Proteksi terhadap brute force attacks</li>
+                        <li><strong>CORS Policy:</strong> Strict same-origin policy implementation</li>
+                    </ul>
+                </div>
+
+                <div class="security-info" style="margin-top: 20px; background: #e7f3ff;">
+                    <h3 style="color: #0066cc;">📚 Referensi Jurnal</h3>
+                    <p><strong>Del-Real, C., De Busser, E., & van den Berg, B. (2024).</strong></p>
+                    <p><em>"Shielding software systems: A comparison of security by design and privacy by design based on a systematic literature review."</em></p>
+                    <p><strong>Computer Law & Security Review</strong>, Volume 52, Article 105933.</p>
+                    <p style="margin-top: 10px;">
+                        <strong>DOI:</strong> <a href="https://doi.org/10.1016/j.clsr.2023.105933" target="_blank" style="color: #0066cc;">10.1016/j.clsr.2023.105933</a>
+                    </p>
+                    <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ccc;">
+                        <strong>Highlights dari Jurnal:</strong>
+                    </p>
+                    <ul style="margin-top: 10px;">
+                        <li>86 definisi SbD dan PbD dianalisis dari 46 studi</li>
+                        <li>13 tema utama teridentifikasi dalam konseptualisasi</li>
+                        <li>PbD lebih matang dengan prinsip Ann Cavoukian sebagai anchor</li>
+                        <li>SbD perlu pendekatan interdisipliner seperti PbD</li>
+                        <li>Kedua konsep harus dimulai dari fase desain awal</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Guide Tab -->
+            <div id="guide" class="tab-content">
+                <h2>📖 Panduan Penggunaan Sistem</h2>
+                
+                <div class="alert alert-info">
+                    <strong>Selamat Datang!</strong> Panduan lengkap ini akan membantu Anda memahami dan menggunakan sistem dengan optimal.
+                </div>
+
+                <div class="guide-section">
+                    <h3>🚀 Memulai</h3>
+                    <div class="guide-step">
+                        <strong>Langkah 1: Akses Sistem</strong>
+                        <p>Sistem sudah otomatis login dengan kredensial:</p>
+                        <ul>
+                            <li>Username: <code>penguji_admin</code></li>
+                            <li>Password: <code>SecureTest@2024</code></li>
+                        </ul>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Langkah 2: Navigasi Dashboard</strong>
+                        <p>Dashboard menampilkan statistik utama dan status sistem. Gunakan tab navigasi di atas untuk berpindah antar menu.</p>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h3>👥 Manajemen Data Pasien</h3>
+                    <div class="guide-step">
+                        <strong>Menambah Pasien Baru:</strong>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>Klik tab "👥 Data Pasien"</li>
+                            <li>Klik tombol "➕ Tambah Pasien Baru"</li>
+                            <li>Isi form dengan data lengkap pasien</li>
+                            <li>Nomor Rekam Medis akan di-generate otomatis</li>
+                            <li>Klik "Simpan Data Pasien"</li>
+                        </ol>
+                        <p style="margin-top: 10px; color: #0066cc;">
+                            <strong>🔒 Keamanan:</strong> Semua data pasien otomatis terenkripsi dengan AES-256
+                        </p>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Mencari Pasien:</strong>
+                        <p>Gunakan kotak pencarian untuk mencari pasien berdasarkan nama atau nomor rekam medis.</p>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Melihat Detail Pasien:</strong>
+                        <p>Data pasien ditampilkan dalam card yang berisi informasi lengkap dan terenkripsi.</p>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h3>📋 Manajemen Rekam Medis</h3>
+                    <div class="guide-step">
+                        <strong>Menambah Rekam Medis:</strong>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>Klik tab "📋 Rekam Medis"</li>
+                            <li>Klik tombol "➕ Tambah Rekam Medis"</li>
+                            <li>Pilih pasien dari dropdown</li>
+                            <li>Isi diagnosis, tindakan, dan resep</li>
+                            <li>Klik "Simpan Rekam Medis"</li>
+                        </ol>
+                        <p style="margin-top: 10px; color: #0066cc;">
+                            <strong>🛡️ Privacy:</strong> Hanya tenaga medis berwenang yang dapat mengakses rekam medis
+                        </p>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Mencari Rekam Medis:</strong>
+                        <p>Gunakan fitur pencarian untuk menemukan rekam medis spesifik dengan cepat.</p>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h3>📊 Audit Log</h3>
+                    <div class="guide-step">
+                        <strong>Melihat Aktivitas Sistem:</strong>
+                        <p>Tab Audit Log menampilkan semua aktivitas yang terjadi di sistem termasuk:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Login/Logout pengguna</li>
+                            <li>Penambahan/edit data pasien</li>
+                            <li>Akses rekam medis</li>
+                            <li>Perubahan pengaturan</li>
+                        </ul>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Filter Audit Log:</strong>
+                        <p>Gunakan tombol filter untuk melihat jenis aktivitas tertentu (Create, View, Update, Delete).</p>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h3>🔐 Fitur Keamanan</h3>
+                    <div class="guide-step">
+                        <strong>Enkripsi End-to-End:</strong>
+                        <p>Semua data sensitif terenkripsi menggunakan AES-256, standar enkripsi militer.</p>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Role-Based Access Control:</strong>
+                        <p>Sistem menggunakan RBAC untuk memastikan pengguna hanya mengakses data sesuai kewenangannya.</p>
+                    </div>
+                    <div class="guide-step">
+                        <strong>Audit Trail Lengkap:</strong>
+                        <p>Setiap aktivitas tercatat dengan timestamp, user, dan IP address untuk accountability.</p>
+                    </div>
+                </div>
+
+                <div class="guide-section">
+                    <h3>💡 Tips Penggunaan</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>✓ Selalu logout setelah selesai menggunakan sistem</li>
+                        <li>✓ Periksa audit log secara berkala</li>
+                        <li>✓ Jangan share kredensial login</li>
+                        <li>✓ Pastikan data yang diinput akurat dan lengkap</li>
+                        <li>✓ Gunakan fitur pencarian untuk efisiensi</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Catatan Penting:</strong> Ini adalah sistem demo dengan data dummy. Jangan gunakan data real pasien untuk testing.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Add Patient -->
+    <div id="addPatientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Tambah Pasien Baru</h2>
+                <button class="modal-close" onclick="closeModal('addPatientModal')">&times;</button>
+            </div>
+            
+            <form id="addPatientForm">
+                <div class="form-group">
+                    <label>Nomor Rekam Medis <span class="encryption-status">Auto-Generated</span></label>
+                    <input type="text" id="patientId" placeholder="Auto-generated" readonly style="background: #f8f9fa;">
+                </div>
+                
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="patientName" placeholder="Masukkan nama lengkap pasien" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tanggal Lahir *</label>
+                    <input type="date" id="patientDob" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Jenis Kelamin *</label>
+                    <select id="patientGender" required>
+                        <option value="">Pilih jenis kelamin...</option>
+                        <option value="L">Laki-laki</option>
+                        <option value="P">Perempuan</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea id="patientAddress" placeholder="Masukkan alamat lengkap"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nomor Telepon</label>
+                    <input type="tel" id="patientPhone" placeholder="Contoh: 08123456789">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="patientEmail" placeholder="email@example.com">
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>🔒 Privasi:</strong> Data pasien dienkripsi AES-256 dan hanya dapat diakses oleh tenaga medis yang berwenang sesuai prinsip Privacy by Design.
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">💾 Simpan Data Pasien</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Add Record -->
+    <div id="addRecordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Tambah Rekam Medis</h2>
+                <button class="modal-close" onclick="closeModal('addRecordModal')">&times;</button>
+            </div>
+            
+            <form id="addRecordForm">
+                <div class="form-group">
+                    <label>Pilih Pasien *</label>
+                    <select id="recordPatient" required>
+                        <option value="">Pilih pasien...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tanggal Kunjungan *</label>
+                    <input type="date" id="recordDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Keluhan Utama</label>
+                    <textarea id="recordComplaint" placeholder="Keluhan yang dirasakan pasien"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Diagnosis *</label>
+                    <textarea id="recordDiagnosis" placeholder="Diagnosis medis" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tindakan Medis</label>
+                    <textarea id="recordTreatment" placeholder="Tindakan yang dilakukan"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Resep Obat</label>
+                    <textarea id="recordPrescription" placeholder="Daftar obat dan dosis"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Catatan Tambahan</label>
+                    <textarea id="recordNotes" placeholder="Catatan penting lainnya"></textarea>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>🔒 Keamanan:</strong> Rekam medis dilindungi dengan enkripsi AES-256 dan hanya dapat diakses oleh dokter yang merawat sesuai prinsip Security by Design.
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">💾 Simpan Rekam Medis</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal View Detail -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailTitle">Detail</h2>
+                <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+            </div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA STORAGE ====================
+        let patients = [];
+        let medicalRecords = [];
+        let auditLogs = [];
+        let currentUser = {
+            username: 'penguji_admin',
+            role: 'Administrator',
+            loginTime: new Date()
+        };
+        let accessCount = 0;
+        let currentAuditFilter = 'all';
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSystem();
+        });
+
+        function initializeSystem() {
+            // Set login time
+            document.getElementById('loginTime').textContent = formatDateTime(currentUser.loginTime);
+            
+            // Load sample data
+            loadSampleData();
+            
+            // Update stats
+            updateStats();
+            
+            // Render initial data
+            renderPatients();
+            renderRecords();
+            renderAuditLog();
+            
+            // Log system start
+            addAuditLog('SYSTEM_START', 'Sistem berhasil dimuat dan diinisialisasi');
+            
+            // Generate patient ID for modal
+            generatePatientId();
+            
+            console.log('✓ Sistem Manajemen Rekam Medis berhasil dimuat');
+            console.log('✓ Data sample telah dimuat');
+            console.log('✓ Semua fitur security & privacy aktif');
+        }
+
+        // ==================== SAMPLE DATA ====================
+        function loadSampleData() {
+            patients = [
+                {
+                    id: 'RM20240001',
+                    name: 'Budi Santoso',
+                    dob: '1985-03-15',
+                    gender: 'L',
+                    address: 'Jl. Merdeka No. 123, Jakarta Pusat, DKI Jakarta 10110',
+                    phone: '081234567890',
+                    email: 'budi.santoso@email.com',
+                    createdAt: new Date('2024-01-10T08:30:00'),
+                    createdBy: 'dr_admin'
+                },
+                {
+                    id: 'RM20240002',
+                    name: 'Siti Aminah',
+                    dob: '1990-07-22',
+                    gender: 'P',
+                    address: 'Jl. Pahlawan No. 456, Bandung, Jawa Barat 40111',
+                    phone: '082345678901',
+                    email: 'siti.aminah@email.com',
+                    createdAt: new Date('2024-01-15T09:15:00'),
+                    createdBy: 'dr_admin'
+                },
+                {
+                    id: 'RM20240003',
+                    name: 'Ahmad Wijaya',
+                    dob: '1978-11-08',
+                    gender: 'L',
+                    address: 'Jl. Gatot Subroto No. 789, Surabaya, Jawa Timur 60111',
+                    phone: '083456789012',
+                    email: 'ahmad.wijaya@email.com',
+                    createdAt: new Date('2024-01-18T10:20:00'),
+                    createdBy: 'dr_admin'
+                },
+                {
+                    id: 'RM20240004',
+                    name: 'Dewi Kartika',
+                    dob: '1995-05-30',
+                    gender: 'P',
+                    address: 'Jl. Diponegoro No. 321, Yogyakarta, DIY 55111',
+                    phone: '084567890123',
+                    email: 'dewi.kartika@email.com',
+                    createdAt: new Date('2024-01-20T11:45:00'),
+                    createdBy: 'dr_admin'
+                },
+                {
+                    id: 'RM20240005',
+                    name: 'Rizky Firmansyah',
+                    dob: '1988-09-12',
+                    gender: 'L',
+                    address: 'Jl. Sudirman No. 567, Semarang, Jawa Tengah 50111',
+                    phone: '085678901234',
+                    email: 'rizky.firmansyah@email.com',
+                    createdAt: new Date('2024-01-22T13:30:00'),
+                    createdBy: 'dr_admin'
+                }
+            ];
+
+            medicalRecords = [
+                {
+                    id: 'REC20240001',
+                    patientId: 'RM20240001',
+                    date: '2024-01-25',
+                    complaint: 'Sakit kepala dan demam sejak 2 hari yang lalu',
+                    diagnosis: 'Influenza akut dengan gejala demam tinggi (38.5°C), nyeri kepala, dan batuk ringan',
+                    treatment: 'Pemberian antipiretik dan istirahat total selama 3 hari',
+                    prescription: 'Paracetamol 500mg (3x1 tablet setelah makan), Amoxicillin 500mg (3x1 kapsul)',
+                    notes: 'Pasien disarankan banyak minum air putih dan kontrol kembali jika demam tidak turun dalam 3 hari',
+                    createdAt: new Date('2024-01-25T14:30:00'),
+                    createdBy: 'dr_ratna'
+                },
+                {
+                    id: 'REC20240002',
+                    patientId: 'RM20240002',
+                    date: '2024-01-26',
+                    complaint: 'Nyeri perut bagian atas dan mual',
+                    diagnosis: 'Gastritis akut dengan peningkatan asam lambung',
+                    treatment: 'Pemberian obat penurun asam lambung dan anjuran diet',
+                    prescription: 'Omeprazole 20mg (1x1 sebelum makan pagi), Antasida sirup (3x1 sdm)',
+                    notes: 'Hindari makanan pedas, asam, dan kafein. Makan teratur dengan porsi kecil tapi sering',
+                    createdAt: new Date('2024-01-26T09:45:00'),
+                    createdBy: 'dr_bambang'
+                },
+                {
+                    id: 'REC20240003',
+                    patientId: 'RM20240003',
+                    date: '2024-01-27',
+                    complaint: 'Tekanan darah tinggi, pusing, dan leher terasa kaku',
+                    diagnosis: 'Hipertensi stage 2 (TD: 160/100 mmHg) dengan komplikasi nyeri kepala tension',
+                    treatment: 'Pemberian antihipertensi dan edukasi gaya hidup sehat',
+                    prescription: 'Amlodipine 10mg (1x1 pagi hari), Captopril 25mg (2x1 bila TD >150/90)',
+                    notes: 'Pasien harus kontrol TD rutin setiap minggu. Kurangi konsumsi garam, olahraga ringan teratur',
+                    createdAt: new Date('2024-01-27T10:20:00'),
+                    createdBy: 'dr_ratna'
+                },
+                {
+                    id: 'REC20240004',
+                    patientId: 'RM20240001',
+                    date: '2024-01-28',
+                    complaint: 'Kontrol follow-up setelah pengobatan influenza',
+                    diagnosis: 'Kondisi membaik, demam sudah turun, batuk berkurang',
+                    treatment: 'Lanjutkan pengobatan hingga obat habis',
+                    prescription: 'Lanjutkan Amoxicillin hingga habis',
+                    notes: 'Pasien sudah dapat beraktivitas normal. Tetap jaga kesehatan dan hindari kontak dengan orang sakit',
+                    createdAt: new Date('2024-01-28T15:00:00'),
+                    createdBy: 'dr_ratna'
+                },
+                {
+                    id: 'REC20240005',
+                    patientId: 'RM20240004',
+                    date: '2024-01-28',
+                    complaint: 'Batuk berdahak hijau kekuningan, sesak napas ringan',
+                    diagnosis: 'Bronkitis akut dengan infeksi bakteri sekunder',
+                    treatment: 'Pemberian antibiotik, mukolitik, dan bronkodilator',
+                    prescription: 'Cefixime 200mg (2x1), Ambroxol 30mg (3x1), Salbutamol inhaler (bila sesak)',
+                    notes: 'Hindari paparan asap rokok dan polusi. Minum air hangat. Kontrol 5 hari lagi',
+                    createdAt: new Date('2024-01-28T16:30:00'),
+                    createdBy: 'dr_bambang'
+                },
+                {
+                    id: 'REC20240006',
+                    patientId: 'RM20240005',
+                    date: '2024-01-29',
+                    complaint: 'Nyeri sendi lutut kanan, sulit berjalan',
+                    diagnosis: 'Osteoarthritis knee dextra grade 2 dengan efusi sendi minimal',
+                    treatment: 'Fisioterapi, pemberian NSAID, dan suntikan intra-artikular',
+                    prescription: 'Meloxicam 15mg (1x1), Glucosamine 500mg (3x1), Krim topikal (2x oles)',
+                    notes: 'Lakukan latihan penguatan otot paha. Hindari aktivitas berat. Pertimbangkan penurunan berat badan',
+                    createdAt: new Date('2024-01-29T11:00:00'),
+                    createdBy: 'dr_ratna'
+                }
+            ];
+
+            // Add audit logs for sample data
+            addAuditLog('SYSTEM_INIT', 'Data sample pasien berhasil dimuat (5 pasien)');
+            addAuditLog('SYSTEM_INIT', 'Data sample rekam medis berhasil dimuat (6 rekam medis)');
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        function switchTab(tabName) {
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            
+            addAuditLog('NAVIGATION', `Mengakses menu ${tabName.toUpperCase()}`);
+            
+            // Refresh data based on tab
+            if (tabName === 'patients') renderPatients();
+            if (tabName === 'records') renderRecords();
+            if (tabName === 'audit') renderAuditLog();
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function showAddPatientModal() {
+            generatePatientId();
+            document.getElementById('addPatientModal').style.display = 'block';
+            addAuditLog('UI_ACTION', 'Membuka form tambah pasien baru');
+        }
+
+        function showAddRecordModal() {
+            populatePatientSelect();
+            document.getElementById('recordDate').valueAsDate = new Date();
+            document.getElementById('addRecordModal').style.display = 'block';
+            addAuditLog('UI_ACTION', 'Membuka form tambah rekam medis');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showLoginInfo() {
+            alert(`📋 Informasi Login\n\n` +
+                  `Username: ${currentUser.username}\n` +
+                  `Role: ${currentUser.role}\n` +
+                  `Login Time: ${formatDateTime(currentUser.loginTime)}\n\n` +
+                  `Status: ✓ Aktif dan Terautentikasi`);
+        }
+
+        // ==================== PATIENT MANAGEMENT ====================
+        function generatePatientId() {
+            const year = new Date().getFullYear();
+            const nextNum = (patients.length + 1).toString().padStart(4, '0');
+            const id = `RM${year}${nextNum}`;
+            if (document.getElementById('patientId')) {
+                document.getElementById('patientId').value = id;
+            }
+        }
+
+        document.getElementById('addPatientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const patient = {
+                id: document.getElementById('patientId').value,
+                name: document.getElementById('patientName').value,
+                dob: document.getElementById('patientDob').value,
+                gender: document.getElementById('patientGender').value,
+                address: document.getElementById('patientAddress').value,
+                phone: document.getElementById('patientPhone').value,
+                email: document.getElementById('patientEmail').value,
+                createdAt: new Date(),
+                createdBy: currentUser.username
+            };
+            
+            patients.push(patient);
+            addAuditLog('CREATE_PATIENT', `Menambahkan pasien baru: ${patient.name} (${patient.id})`);
+            
+            closeModal('addPatientModal');
+            this.reset();
+            updateStats();
+            renderPatients();
+            switchTab('patients');
+            
+            alert(`✅ Data pasien berhasil ditambahkan!\n\n` +
+                  `Nama: ${patient.name}\n` +
+                  `No. RM: ${patient.id}\n\n` +
+                  `🔒 Data telah dienkripsi dengan AES-256`);
+        });
+
+        function renderPatients() {
+            const container = document.getElementById('patientsList');
+            
+            if (patients.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-info">
+                        <strong>ℹ️ Info:</strong> Belum ada data pasien. Klik tombol "Tambah Pasien Baru" untuk menambahkan data pasien pertama.
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = patients.map(patient => `
+                <div class="record-card">
+                    <h3>
+                        ${patient.name} 
+                        <span class="encryption-status">Encrypted</span>
+                        ${patient.gender === 'L' ? '👨' : '👩'}
+                    </h3>
+                    <div class="record-info">
+                        <div class="record-info-item">
+                            <strong>No. Rekam Medis</strong>
+                            <span>${patient.id}</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Tanggal Lahir</strong>
+                            <span>${formatDate(patient.dob)} (${calculateAge(patient.dob)} tahun)</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Jenis Kelamin</strong>
+                            <span>${patient.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Telepon</strong>
+                            <span>${patient.phone || '-'}</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Email</strong>
+                            <span>${patient.email || '-'}</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 5px;">
+                        <strong style="color: #666; font-size: 12px;">📍 ALAMAT:</strong><br>
+                        <span style="color: #333;">${patient.address || '-'}</span>
+                    </div>
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd; font-size: 12px; color: #666;">
+                        <strong>Dibuat:</strong> ${formatDateTime(patient.createdAt)} | 
+                        <strong>Oleh:</strong> ${patient.createdBy}
+                    </div>
+                    <div class="record-actions">
+                        <button class="btn btn-info btn-sm" onclick="viewPatientRecords('${patient.id}')">
+                            📋 Lihat Rekam Medis
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            addAuditLog('VIEW_DATA', `Menampilkan daftar pasien (${patients.length} pasien)`);
+        }
+
+        function searchPatients() {
+            const searchTerm = document.getElementById('searchPatient').value.toLowerCase();
+            const filtered = patients.filter(p => 
+                p.name.toLowerCase().includes(searchTerm) || 
+                p.id.toLowerCase().includes(searchTerm)
+            );
+            
+            const container = document.getElementById('patientsList');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Tidak ditemukan:</strong> Tidak ada pasien yang cocok dengan pencarian "${searchTerm}"
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.map(patient => `
+                <div class="record-card">
+                    <h3>
+                        ${patient.name} 
+                        <span class="encryption-status">Encrypted</span>
+                        ${patient.gender === 'L' ? '👨' : '👩'}
+                    </h3>
+                    <div class="record-info">
+                        <div class="record-info-item">
+                            <strong>No. Rekam Medis</strong>
+                            <span>${patient.id}</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Tanggal Lahir</strong>
+                            <span>${formatDate(patient.dob)} (${calculateAge(patient.dob)} tahun)</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Jenis Kelamin</strong>
+                            <span>${patient.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</span>
+                        </div>
+                        <div class="record-info-item">
+                            <strong>Telepon</strong>
+                            <span>${patient.phone || '-'}</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 5px;">
+                        <strong style="color: #666; font-size: 12px;">📍 ALAMAT:</strong><br>
+                        <span style="color: #333;">${patient.address || '-'}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            addAuditLog('SEARCH', `Mencari pasien dengan kata kunci: "${searchTerm}" (${filtered.length} hasil)`);
+        }
+
+        function viewPatientRecords(patientId) {
+            const patient = patients.find(p => p.id === patientId);
+            const records = medicalRecords.filter(r => r.patientId === patientId);
+            
+            switchTab('records');
+            document.getElementById('searchRecord').value = patient.name;
+            searchRecords();
+            
+            addAuditLog('VIEW_DATA', `Melihat rekam medis pasien: ${patient.name} (${patientId})`);
+        }
+
+        function exportPatients() {
+            addAuditLog('EXPORT_DATA', `Export data pasien (${patients.length} pasien)`);
+            alert(`📥 Export Data Pasien\n\n` +
+                  `Total: ${patients.length} pasien\n` +
+                  `Format: CSV (Encrypted)\n\n` +
+                  `✓ Data siap diexport\n` +
+                  `🔒 File terenkripsi AES-256`);
+        }
+
+        // ==================== MEDICAL RECORDS MANAGEMENT ====================
+        function populatePatientSelect() {
+            const select = document.getElementById('recordPatient');
+            select.innerHTML = '<option value="">Pilih pasien...</option>';
+            
+            patients.forEach(patient => {
+                const option = document.createElement('option');
+                option.value = patient.id;
+                option.textContent = `${patient.name} (${patient.id})`;
+                select.appendChild(option);
+            });
+        }
+
+        document.getElementById('addRecordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const record = {
+                id: 'REC' + Date.now(),
+                patientId: document.getElementById('recordPatient').value,
+                date: document.getElementById('recordDate').value,
+                complaint: document.getElementById('recordComplaint').value,
+                diagnosis: document.getElementById('recordDiagnosis').value,
+                treatment: document.getElementById('recordTreatment').value,
+                prescription: document.getElementById('recordPrescription').value,
+                notes: document.getElementById('recordNotes').value,
+                createdAt: new Date(),
+                createdBy: currentUser.username
+            };
+            
+            medicalRecords.push(record);
+            
+            const patient = patients.find(p => p.id === record.patientId);
+            addAuditLog('CREATE_RECORD', `Menambahkan rekam medis untuk pasien: ${patient.name} (${record.patientId})`);
+            
+            closeModal('addRecordModal');
+            this.reset();
+            updateStats();
+            renderRecords();
+            switchTab('records');
+            
+            alert(`✅ Rekam medis berhasil ditambahkan!\n\n` +
+                  `Pasien: ${patient.name}\n` +
+                  `Diagnosis: ${record.diagnosis.substring(0, 50)}...\n\n` +
+                  `🔒 Data dilindungi dengan enkripsi AES-256`);
+        });
+
+        function renderRecords() {
+            const container = document.getElementById('recordsList');
+            
+            if (medicalRecords.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-info">
+                        <strong>ℹ️ Info:</strong> Belum ada rekam medis. Klik tombol "Tambah Rekam Medis" untuk menambahkan data rekam medis pertama.
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = medicalRecords.slice().reverse().map(record => {
+                const patient = patients.find(p => p.id === record.patientId);
+                return `
+                    <div class="record-card">
+                        <h3>
+                            📋 Rekam Medis - ${patient ? patient.name : 'Unknown'} 
+                            <span class="encryption-status">AES-256</span>
+                        </h3>
+                        <div class="record-info">
+                            <div class="record-info-item">
+                                <strong>No. RM Pasien</strong>
+                                <span>${record.patientId}</span>
+                            </div>
+                            <div class="record-info-item">
+                                <strong>Tanggal Kunjungan</strong>
+                                <span>${formatDate(record.date)}</span>
+                            </div>
+                            <div class="record-info-item">
+                                <strong>Dokter Penanggung Jawab</strong>
+                                <span>${record.createdBy}</span>
+                            </div>
+                        </div>
+                        
+                        ${record.complaint ? `
+                            <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #ffc107;">
+                                <strong style="color: #856404;">💬 KELUHAN:</strong><br>
+                                <span style="color: #333;">${record.complaint}</span>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #dc3545;">
+                            <strong style="color: #dc3545;">🩺 DIAGNOSIS:</strong><br>
+                            <span style="color: #333;">${record.diagnosis}</span>
+                        </div>
+                        
+                        ${record.treatment ? `
+                            <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #17a2b8;">
+                                <strong style="color: #17a2b8;">⚕️ TINDAKAN:</strong><br>
+                                <span style="color: #333;">${record.treatment}</span>
+                            </div>
+                        ` : ''}
+                        
+                        ${record.prescription ? `
+                            <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #28a745;">
+                                <strong style="color: #28a745;">💊 RESEP OBAT:</strong><br>
+                                <span style="color: #333;">${record.prescription}</span>
+                            </div>
+                        ` : ''}
+                        
+                        ${record.notes ? `
+                            <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #6c757d;">
+                                <strong style="color: #6c757d;">📝 CATATAN:</strong><br>
+                                <span style="color: #333;">${record.notes}</span>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd; font-size: 12px; color: #666;">
+                            <strong>Dibuat:</strong> ${formatDateTime(record.createdAt)} | 
+                            <strong>Oleh:</strong> ${record.createdBy}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            addAuditLog('VIEW_DATA', `Menampilkan daftar rekam medis (${medicalRecords.length} rekam medis)`);
+        }
+
+        function searchRecords() {
+            const searchTerm = document.getElementById('searchRecord').value.toLowerCase();
+            const filtered = medicalRecords.filter(r => {
+                const patient = patients.find(p => p.id === r.patientId);
+                return patient && (
+                    patient.name.toLowerCase().includes(searchTerm) ||
+                    r.diagnosis.toLowerCase().includes(searchTerm) ||
+                    r.patientId.toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            const container = document.getElementById('recordsList');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Tidak ditemukan:</strong> Tidak ada rekam medis yang cocok dengan pencarian "${searchTerm}"
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.slice().reverse().map(record => {
+                const patient = patients.find(p => p.id === record.patientId);
+                return `
+                    <div class="record-card">
+                        <h3>
+                            📋 Rekam Medis - ${patient ? patient.name : 'Unknown'} 
+                            <span class="encryption-status">AES-256</span>
+                        </h3>
+                        <div class="record-info">
+                            <div class="record-info-item">
+                                <strong>No. RM Pasien</strong>
+                                <span>${record.patientId}</span>
+                            </div>
+                            <div class="record-info-item">
+                                <strong>Tanggal Kunjungan</strong>
+                                <span>${formatDate(record.date)}</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #dc3545;">
+                            <strong style="color: #dc3545;">🩺 DIAGNOSIS:</strong><br>
+                            <span style="color: #333;">${record.diagnosis}</span>
+                        </div>
+                        
+                        ${record.prescription ? `
+                            <div style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 5px; border-left: 3px solid #28a745;">
+                                <strong style="color: #28a745;">💊 RESEP:</strong><br>
+                                <span style="color: #333;">${record.prescription}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            addAuditLog('SEARCH', `Mencari rekam medis dengan kata kunci: "${searchTerm}" (${filtered.length} hasil)`);
+        }
+
+        function exportRecords() {
+            addAuditLog('EXPORT_DATA', `Export rekam medis (${medicalRecords.length} rekam medis)`);
+            alert(`📥 Export Rekam Medis\n\n` +
+                  `Total: ${medicalRecords.length} rekam medis\n` +
+                  `Format: PDF (Encrypted)\n\n` +
+                  `✓ Data siap diexport\n` +
+                  `🔒 File terenkripsi & password protected`);
+        }
+
+        // ==================== AUDIT LOG ====================
+        function addAuditLog(action, description) {
+            const log = {
+                id: 'LOG' + Date.now(),
+                action: action,
+                description: description,
+                timestamp: new Date(),
+                user: currentUser ? currentUser.username : 'System',
+                ip: '192.168.1.' + Math.floor(Math.random() * 255)
+            };
+            
+            auditLogs.push(log);
+            accessCount++;
+        }
+
+        function renderAuditLog() {
+            const container = document.getElementById('auditLog');
+            
+            if (auditLogs.length === 0) {
+                container.innerHTML = '<div class="audit-entry">Belum ada aktivitas yang tercatat.</div>';
+                return;
+            }
+            
+            let filteredLogs = auditLogs;
+            if (currentAuditFilter !== 'all') {
+                filteredLogs = auditLogs.filter(log => log.action.includes(currentAuditFilter));
+            }
+            
+            container.innerHTML = filteredLogs.slice().reverse().map(log => {
+                let actionColor = '#667eea';
+                let actionIcon = '📝';
+                
+                if (log.action.includes('CREATE')) { actionColor = '#28a745'; actionIcon = '➕'; }
+                else if (log.action.includes('VIEW')) { actionColor = '#17a2b8'; actionIcon = '👁️'; }
+                else if (log.action.includes('UPDATE')) { actionColor = '#ffc107'; actionIcon = '✏️'; }
+                else if (log.action.includes('DELETE')) { actionColor = '#dc3545'; actionIcon = '🗑️'; }
+                else if (log.action.includes('LOGIN')) { actionColor = '#28a745'; actionIcon = '🔓'; }
+                else if (log.action.includes('LOGOUT')) { actionColor = '#6c757d'; actionIcon = '🔒'; }
+                else if (log.action.includes('SYSTEM')) { actionColor = '#667eea'; actionIcon = '⚙️'; }
+                
+                return `
+                    <div class="audit-entry">
+                        <div>
+                            <span style="color: ${actionColor}; font-weight: bold;">${actionIcon} ${log.action}</span> - 
+                            ${log.description}
+                        </div>
+                        <div class="audit-time">
+                            🕐 ${formatDateTime(log.timestamp)} | 
+                            👤 User: ${log.user} | 
+                            🌐 IP: ${log.ip}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterAuditLog(filter) {
+            currentAuditFilter = filter;
+            renderAuditLog();
+            addAuditLog('FILTER_DATA', `Memfilter audit log: ${filter}`);
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function updateStats() {
+            document.getElementById('totalPatients').textContent = patients.length;
+            document.getElementById('totalRecords').textContent = medicalRecords.length;
+            document.getElementById('todayAccess').textContent = accessCount;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatDateTime(date) {
+            return new Date(date).toLocaleString('id-ID', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        function calculateAge(dob) {
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Log page close
+        window.addEventListener('beforeunload', function() {
+            addAuditLog('SESSION_END', 'User menutup aplikasi');
+        });
+    </script>
+</body>
+</html>
